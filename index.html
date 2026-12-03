@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Senshi-Kan — ¿Cómo te sentiste?</title>
+  <title>Senshi-Kan — ¿Te gustó la clase?</title>
   <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/americordzn-karate/examenes/refs/heads/main/favicon.ico">
   <style>
     * {
@@ -12,6 +12,9 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+    :root {
+      --w: clamp(140px, 36vw, 230px);   /* tamaño del botón pulgar arriba */
     }
     body {
       min-height: 100dvh;
@@ -31,63 +34,64 @@
     }
     .pregunta {
       color: #ffffff;
-      font-size: clamp(1.2rem, 4.5vw, 1.9rem);
-      font-weight: 600;
+      font-size: clamp(2.2rem, 9vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 44px;
       padding: 0 24px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      width: min(94vw, 500px);
-      padding: 0 8px;
+    .fila {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(36px, 10vw, 90px);
     }
     .btn {
       background: #14141f;
-      border: 2.5px solid #2a2a4a;
-      border-radius: 22px;
-      padding: 20px 10px;
+      border-style: solid;
+      border-width: 4px;
+      border-radius: 28px;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 11px;
-      min-height: 140px;
       touch-action: manipulation;
-      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      transition: transform 0.12s, background 0.15s;
+      line-height: 1;
     }
     .btn:active { transform: scale(0.94); }
-    .btn-emoji  { font-size: clamp(3rem, 11vw, 4.2rem); line-height: 1; }
-    .btn-label  {
-      color: #c0c0dc;
-      font-size: clamp(0.82rem, 3vw, 1.05rem);
-      font-weight: 600;
-      text-align: center;
-    }
-    .btn-a { border-color: #ff6b35; }
-    .btn-a:active { background: #2a180e; }
-    .btn-b { border-color: #f7c948; }
-    .btn-b:active { background: #252210; }
-    .btn-c { border-color: #4a9eff; }
-    .btn-c:active { background: #0e1825; }
-    .btn-d { border-color: #9b6bdf; }
-    .btn-d:active { background: #160d26; }
 
-    /* Overlay de confirmación */
+    /* Pulgar arriba: amarillo dorado, tamaño base */
+    .btn-up {
+      width: var(--w);
+      height: var(--w);
+      font-size: calc(var(--w) * 0.5);
+      border-color: #f5b301;
+    }
+    .btn-up:active { background: #2a2208; }
+
+    /* Pulgar abajo: amarillo grisáceo, 3 % más chico */
+    .btn-down {
+      width: calc(var(--w) * 0.97);
+      height: calc(var(--w) * 0.97);
+      font-size: calc(var(--w) * 0.97 * 0.5);
+      border-color: #a89f72;
+    }
+    .btn-down:active { background: #1f1e16; }
+
+    /* Pantalla de agradecimiento */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 15, 0.97);
+      background: #0a0a0f;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.2s;
       z-index: 100;
     }
     .overlay.visible {
@@ -95,20 +99,16 @@
       pointer-events: all;
     }
     .ov-emoji {
-      font-size: clamp(5rem, 18vw, 7rem);
-      margin-bottom: 22px;
+      font-size: clamp(8rem, 36vw, 14rem);
+      line-height: 1;
+      margin-bottom: 24px;
       animation: pop 0.35s ease;
     }
     .ov-texto {
       color: #ffffff;
-      font-size: clamp(1.5rem, 5.5vw, 2.2rem);
-      font-weight: 700;
-      text-align: center;
-    }
-    .ov-sub {
-      color: #6666aa;
-      font-size: clamp(0.9rem, 3vw, 1.1rem);
-      margin-top: 12px;
+      font-size: clamp(3rem, 14vw, 6rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
       text-align: center;
     }
     @keyframes pop {
@@ -131,7 +131,7 @@
     }
     .barra.contando {
       transform: scaleX(1);
-      transition: transform 3s linear;
+      transition: transform 2s linear;
     }
   </style>
 </head>
@@ -141,31 +141,16 @@
        src="https://raw.githubusercontent.com/americordzn-karate/retos/17eba3e9c50358ded081c3fe44bf64e6db2745ee/Escudo%20Circulo%20PNG.png"
        alt="Senshi-Kan">
 
-  <p class="pregunta">¿Cómo te sentiste hoy en tu clase?</p>
+  <p class="pregunta">¿TE GUSTÓ LA CLASE?</p>
 
-  <div class="grid">
-    <button class="btn btn-a" onclick="votar(10, '😍')">
-      <span class="btn-emoji">😍</span>
-      <span class="btn-label">¡Me encantó!</span>
-    </button>
-    <button class="btn btn-b" onclick="votar(7.5, '😊')">
-      <span class="btn-emoji">😊</span>
-      <span class="btn-label">Me gustó</span>
-    </button>
-    <button class="btn btn-c" onclick="votar(5, '😐')">
-      <span class="btn-emoji">😐</span>
-      <span class="btn-label">Más o menos</span>
-    </button>
-    <button class="btn btn-d" onclick="votar(2.5, '😞')">
-      <span class="btn-emoji">😞</span>
-      <span class="btn-label">No me gustó</span>
-    </button>
+  <div class="fila">
+    <button class="btn btn-up" onclick="votar(10, '😀')" aria-label="Sí me gustó">👍</button>
+    <button class="btn btn-down" onclick="votar(5, '😢')" aria-label="No me gustó">👎</button>
   </div>
 
   <div class="overlay" id="overlay">
     <div class="ov-emoji" id="ovEmoji"></div>
-    <div class="ov-texto">¡Gracias por tu opinión!</div>
-    <div class="ov-sub">Preparando para el siguiente alumno…</div>
+    <div class="ov-texto">GRACIAS</div>
   </div>
 
   <div class="barra" id="barra"></div>
@@ -247,23 +232,23 @@
         body:    JSON.stringify({ tipo: "satisfaccion", opinion: puntos })
       }).catch(() => { /* error de red silencioso; no bloquear al alumno */ });
 
-      // Mostrar overlay de confirmación
+      // Mostrar pantalla de agradecimiento
       document.getElementById("ovEmoji").textContent = emoji;
       const overlay = document.getElementById("overlay");
       overlay.classList.add("visible");
 
-      // Animar barra de progreso de 3 segundos
+      // Animar barra de progreso de 2 segundos
       const barra = document.getElementById("barra");
       barra.classList.remove("contando");
       void barra.offsetWidth;          // reinicia la animación CSS
       barra.classList.add("contando");
 
-      // Ocultar y resetear tras 3 segundos
+      // Regresar a la pantalla principal tras 2 segundos
       setTimeout(() => {
         overlay.classList.remove("visible");
         barra.classList.remove("contando");
         bloqueado = false;
-      }, 3000);
+      }, 2000);
     }
   </script>
 </body>
